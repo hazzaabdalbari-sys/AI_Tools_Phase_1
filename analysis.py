@@ -41,3 +41,29 @@ print(sorted_df.head(5))
 grouped_df = df.groupby("Category")["Amount"].agg(["sum", "mean"])
 
 print(grouped_df)
+
+# Convert Amount column to NumPy array
+amount_array = df["Amount"].to_numpy()
+
+print(amount_array)
+
+# Calculate statistical values using NumPy
+print("Mean:", np.mean(amount_array))
+print("Standard Deviation:", np.std(amount_array))
+print("Maximum:", np.max(amount_array))
+print("Index of Maximum:", np.argmax(amount_array))
+
+
+# Find amounts greater than 10000
+high_amounts = np.where(amount_array > 10000)
+
+print("Indexes of amounts greater than 10000:", high_amounts)
+print("Values greater than 10000:", amount_array[high_amounts])
+
+# Pandas std() uses ddof=1 by default (sample standard deviation).
+# NumPy std() uses ddof=0 by default (population standard deviation).
+
+# Normalize amounts using NumPy broadcasting
+normalized_amounts = (amount_array - amount_array.mean()) / amount_array.std()
+
+print("Normalized amounts:", normalized_amounts)
