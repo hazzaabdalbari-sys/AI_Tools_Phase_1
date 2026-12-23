@@ -8,6 +8,7 @@ This project analyzes a real-world household transactions dataset using Python, 
 - Source: https://www.kaggle.com/datasets/prasad22/daily-transactions-dataset
 - Number of rows: 2461
 - Number of columns: 8
+- Currency: INR (Indian Rupee)
 
 ## Libraries Used
 - Pandas
